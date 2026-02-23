@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đóng góp ý kiến thư viện</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(270deg, #667eea, #764ba2, #89f7fe);
+            background-size: 600% 600%;
+            animation: bgMove 10s ease infinite;
+        }
+
+        @keyframes bgMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 480px;
+            background: rgba(255, 255, 255, 0.96);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.25);
+            animation: fadeUp 0.9s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .notebook {
+            width: 90px;
+            height: 110px;
+            margin: 0 auto 10px;
+            position: relative;
+            animation: floatBook 3s ease-in-out infinite;
+        }
+
+        @keyframes floatBook {
+            0% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+            100% { transform: translateY(0) rotate(-2deg); }
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #7b2cbf, #5a189a);
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+        }
+
+        .book-lines {
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            right: 12px;
+            height: 2px;
+            background: rgba(255,255,255,0.7);
+            box-shadow:
+                0 12px rgba(255,255,255,0.7),
+                0 24px rgba(255,255,255,0.7),
+                0 36px rgba(255,255,255,0.7),
+                0 48px rgba(255,255,255,0.7),
+                0 60px rgba(255,255,255,0.7);
+        }
+
+        .book-binding {
+            position: absolute;
+            left: 6px;
+            top: 0;
+            width: 6px;
+            height: 100%;
+            background: #ffd166;
+            border-radius: 4px 0 0 4px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #5a189a;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            margin-top: 18px;
+            font-weight: 600;
+            color: #3c096c;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 6px;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #7b2cbf;
+            box-shadow: 0 0 0 3px rgba(123,44,191,0.25);
+            outline: none;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        .list {
+            margin-top: 10px;
+            padding-left: 22px;
+            color: #333;
+        }
+
+        .list li {
+            margin-bottom: 8px;
+            font-size: 15px;
+            animation: fadeList 0.8s ease forwards;
+        }
+
+        @keyframes fadeList {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #7b2cbf, #5a189a);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 22px rgba(90,24,154,0.45);
+        }
+
+        .footer-name {
+            text-align: center;
+            margin-top: 18px;
+            font-style: italic;
+            font-weight: 500;
+            color: #5a189a;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px rgba(123,44,191,0.3); }
+            to { text-shadow: 0 0 12px rgba(123,44,191,0.8); }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="notebook">
+        <div class="book-cover">
+            <div class="book-binding"></div>
+            <div class="book-lines"></div>
+        </div>
+    </div>
+
+    <h2>Đóng góp ý kiến cho thư viện</h2>
+
+    <form>
+        <p class="section-title">1. Thông tin người góp ý</p>
+
+        <label>Họ và tên</label>
+        <input type="text" placeholder="Nhập họ và tên">
+
+        <label>Địa chỉ email</label>
+        <input type="email" placeholder="Nhập email">
+
+        <p class="section-title">2. Nội dung góp ý</p>
+
+        <label>Ý kiến đóng góp</label>
+        <textarea rows="4" placeholder="Nhập ý kiến của bạn..."></textarea>
+
+        <p class="section-title">3. Nội dung thư viện cần bổ sung</p>
+
+        <ul class="list">
+            <li>Sách tham khảo phục vụ học tập</li>
+            <li>Sách kỹ năng sống cho học sinh</li>
+            <li>Sách công nghệ – khoa học hiện đại</li>
+            <li>Truyện tranh và sách giải trí</li>
+            <li>Sách lịch sử, văn hóa Việt Nam</li>
+        </ul>
+
+        <button type="submit">GỬI GÓP Ý</button>
+    </form>
+
+    <div class="footer-name">
+        Vũ Lâm Sơn
+    </div>
+
+</div>
+
+</body>
+</html>
